@@ -1,21 +1,17 @@
-
 from mon_application.models import Commune
 from django.contrib.gis.utils import LayerMapping
 from pathlib import Path
 
-commune_mapping = {
-    "region": "REG",
-    "departement": "DEPT",
+
+Layer_Mapping = {
     "nom": "NOM_COMM",
-    "geom": "MULTIPOLYGON",
+    "poly": "POLYGON",
 }
 
-commune_shp = path(__file__).parent / 'data' / 'Com_Dept_thies' / 'Limites_communes_thies.shp'
-def run():
+
+
+communes_shp = Path(__file__).resolve().parent / 'data' / 'Com_dept_Thies' / 'Limites_communes_thies.shp'
 
 def run():
-    print("Chargement des communes de Thiès...")
-
-    LayerMapping(Commune, str(commune_shp),commune_mapping,transform=True).save(strict=False)
-
-
+    print('chargement des communes de thies..')
+LayerMapping(Commune, communes_shp, Layer_Mapping, transform=True).save(strict=False)

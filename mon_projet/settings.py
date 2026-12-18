@@ -94,8 +94,8 @@ WSGI_APPLICATION = 'mon_projet.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'BD_django',
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
+        'NAME': 'projet_geo_django',
         'USER': 'postgres',
         'PASSWORD': 'sokhna',
         'HOST': 'localhost',
